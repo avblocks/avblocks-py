@@ -26,6 +26,27 @@ class NativeLibrary:
             self._load_library()
             self._setup_functions()
     
+    @staticmethod
+    def _lib_name() -> str:
+        """Return the platform-specific file name of the native library."""
+        if sys.platform == 'darwin':
+            return 'libAVBlocks.dylib'
+        if sys.platform == 'linux':
+            return 'libAVBlocks64.so'
+        if sys.platform == 'win32':
+            return 'AVBlocks64.dll'
+        raise RuntimeError(f"Unsupported platform: {sys.platform}")
+
+    @staticmethod
+    def _arch_dir() -> str:
+        """Return the SDK library subdirectory for the current CPU architecture."""
+        machine = platform.machine().lower()
+        if machine in ('x86_64', 'amd64', 'x64'):
+            return 'x64'
+        if machine in ('arm64', 'aarch64'):
+            return 'arm64'
+        raise RuntimeError(f"Unsupported architecture: {platform.machine()}")
+
     def _load_library(self):
         """Load the native library from the directory specified in environment variable."""
         # Determine library name based on platform

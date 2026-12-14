@@ -304,6 +304,7 @@ def main(input_file: str, output_file: str, fps: float, frame_size: str,
         print(output_file)
 
     print("Input frame size: ", end="")
+    width, height = 0, 0
     size = parse_frame_size(frame_size)
     if size is None:
         print("[not set / incorrect]")
